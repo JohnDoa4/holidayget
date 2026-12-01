@@ -7,6 +7,11 @@
     gap: var(--space-16);
     align-items: center;
     justify-content: center;
+
+    @include media("<tablet-small") {
+      flex-direction: column;
+      text-align: center;
+    }
   }
 
   &__list {

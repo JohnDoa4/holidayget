@@ -1,8 +1,10 @@
 @use "sass:math";
+@use "abstracts" as *;
 
 // the mockup is 1440 wide; 720 is the height of a screen with the usual 2:1 window
 $design-width: 1440;
 $design-height: 720;
+$design-phone-width: 375;
 $design-root: 16;
 
 html {
@@ -11,6 +13,11 @@ html {
   // Every size is written in mockup px and built into rem, so the root size scales the whole page:
   // the same share of the mockup is visible on any screen. Very wide windows are limited by height.
   font-size: min(calc(100vw / #{math.div($design-width, $design-root)}), calc(100vh / #{math.div($design-height, $design-root)}));
+
+  // phones scale by width only; the limit keeps text from growing too large on wide ones
+  @include media("<tablet-small") {
+    font-size: min(calc(100vw / #{math.div($design-phone-width, $design-root)}), 20px);
+  }
 }
 
 body {
@@ -37,9 +44,10 @@ body {
     overscroll-behavior: none;
   }
 
-  &.has-header-menu-active .site-main,
-  &.has-header-menu-active .footer#footer {
-    filter: blur(8px);
-    transform: translateY(20vh);
+  // the page does not scroll behind the open phone menu
+  &.has-header-menu-active {
+    @include media("<tablet-small") {
+      overflow: hidden;
+    }
   }
 }

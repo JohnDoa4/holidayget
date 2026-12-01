@@ -18,6 +18,11 @@
     gap: var(--space-20);
     padding: 0;
     list-style: none;
+
+    @include media("<tablet-small") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-32) var(--space-16);
+    }
   }
 
   // every step has its own colour; with more than four steps the colours repeat

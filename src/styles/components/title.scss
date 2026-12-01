@@ -5,6 +5,11 @@
   font-weight: 600;
   color: var(--color-ink);
 
+  // no single word left on the last line of a narrow screen
+  @include media("<tablet-small") {
+    text-wrap: balance;
+  }
+
   &--xl {
     font-size: var(--font-size-title-xl);
     line-height: 1;

@@ -18,5 +18,9 @@
   &__image {
     width: auto;
     height: 46px;
+
+    @include media("<tablet-small") {
+      height: 40px;
+    }
   }
 }

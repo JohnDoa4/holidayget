@@ -28,9 +28,13 @@ const initCarousel = (carousel) => {
 
   const captions = [...carousel.querySelectorAll('[data-carousel-caption]')];
   const tabs = [...carousel.querySelectorAll('[data-carousel-tab]')];
+  // the row of tabs scrolls on narrow screens
+  const tabList = carousel.querySelector('[data-carousel-tabs]');
   const count = slides.length;
   const half = count / 2;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // on touch screens :hover stays after a tap, so it only counts with a pointer
+  const pointer = window.matchMedia('(hover: hover)');
   const holders = [...carousel.querySelectorAll('[data-carousel-hold]')];
   const live = captions[0]?.parentElement;
   const autoplay = carousel.dataset.carouselAutoplay !== undefined;
@@ -55,6 +59,16 @@ const initCarousel = (carousel) => {
     });
   };
 
+  // brings the chosen tab to the middle of the row; the page itself does not move
+  const centreTab = (tab) => {
+    if (!tabList || tabList.scrollWidth <= tabList.clientWidth) return;
+
+    tabList.scrollTo({
+      left: tab.offsetLeft - (tabList.clientWidth - tab.offsetWidth) / 2,
+      behavior: reducedMotion.matches ? 'auto' : 'smooth',
+    });
+  };
+
   const setActive = (index) => {
     slides.forEach((slide, i) => {
       slide.classList.toggle('is-active', i === index);
@@ -66,6 +80,7 @@ const initCarousel = (carousel) => {
 
       if (i === index) {
         tab.setAttribute('aria-current', 'true');
+        centreTab(tab);
       } else {
         tab.removeAttribute('aria-current');
       }
@@ -81,7 +96,8 @@ const initCarousel = (carousel) => {
     || !visible
     || document.hidden
     || Boolean(carousel.querySelector(':focus-visible'))
-    || [slides[modulo(target, count)], ...holders].some((element) => element.matches(':hover'));
+    || (pointer.matches
+      && [slides[modulo(target, count)], ...holders].some((element) => element.matches(':hover')));
 
   // starts the count to the next automatic turn
   const wait = () => {

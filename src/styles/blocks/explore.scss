@@ -17,6 +17,27 @@
     gap: var(--space-20);
     padding: 0;
     list-style: none;
+
+    // phone: a row that is swiped, up to the edges of the screen
+    @include media("<tablet-small") {
+      @include hide-scrollbar;
+
+      grid-template-columns: none;
+      grid-auto-columns: 78%;
+      grid-auto-flow: column;
+      gap: var(--space-12);
+      padding-inline: var(--container-padding-x);
+      margin-inline: calc(-1 * var(--container-padding-x));
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+    }
+  }
+
+  &__item {
+    @include media("<tablet-small") {
+      scroll-snap-align: center;
+    }
   }
 }
 

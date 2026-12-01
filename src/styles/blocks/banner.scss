@@ -8,6 +8,10 @@
   height: 720px;
   overflow: clip;
 
+  @include media("<tablet-small") {
+    height: 480px;
+  }
+
   // taller than the block: the extra height is the room for the movement.
   // A background picture: the mouse can neither select nor drag it
   &__media {
@@ -16,6 +20,10 @@
     pointer-events: none;
     user-select: none;
     transform: translate3d(0, var(--parallax-shift, 0), 0);
+
+    @include media("<tablet-small") {
+      inset: -80px 0;
+    }
   }
 
   // the script grows the picture while the block scrolls by

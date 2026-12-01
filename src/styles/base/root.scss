@@ -1,3 +1,5 @@
+@use "abstracts" as *;
+
 :root {
   // palette
   --color-white: #fff;
@@ -13,6 +15,7 @@
   --color-blue: #4595e5;
   --color-surface: #fff;
   --color-surface-alt: #f6f6f4;
+  --color-surface-cool: #f5f7fa;
   --color-surface-glass: rgb(255 255 255 / 90%);
   --color-border: #e4e4e0;
   --color-border-strong: #d4d4cf;
@@ -91,4 +94,24 @@
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --ease-power2-in-out: cubic-bezier(.45, 0, .55, 1);
   --animation: var(--transition-duration) ease;
+
+  // phone: the mockup is 375 wide, the sizes below replace the desktop ones
+  @include media("<tablet-small") {
+    // type
+    --font-size-lead: 16px;
+    --font-size-title-s: 18px;
+    --font-size-title-follow: 22px;
+    --font-size-title-m: 22px;
+    --font-size-title-l: 32px;
+    --font-size-number: 56px;
+    --font-size-title-xl: 40px;
+    --font-size-display: 56px;
+
+    // layout
+    --header-height: 82px;
+    --gutter: 16px;
+    --section-space: 48px;
+    --section-space-medium: 56px;
+    --section-space-large: 64px;
+  }
 }

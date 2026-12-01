@@ -6,15 +6,13 @@ export default (root = document) => {
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(({ target, isIntersecting }) => {
-      const svg = target.querySelector('svg');
-
-      if (!svg) return;
-
-      if (isIntersecting) {
-        svg.unpauseAnimations();
-      } else {
-        svg.pauseAnimations();
-      }
+      target.querySelectorAll('svg').forEach((svg) => {
+        if (isIntersecting) {
+          svg.unpauseAnimations();
+        } else {
+          svg.pauseAnimations();
+        }
+      });
     });
   });
 

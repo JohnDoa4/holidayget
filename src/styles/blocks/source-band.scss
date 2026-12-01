@@ -15,6 +15,10 @@
     margin-block-start: calc(-1 * var(--intro-travel));
     background-color: transparent;
 
+    @include media("<tablet-small") {
+      padding-block-start: 330px;
+    }
+
     // no z-index and no clip-path on the block itself: the phrase passes between its colour
     // and its content. So the colour with the slanted edge is drawn by two layers.
     // --panel-slope (script) is how much lower the right end of the edge is; it becomes level

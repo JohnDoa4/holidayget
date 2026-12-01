@@ -14,6 +14,11 @@
     display: flex;
     flex-direction: column;
 
+    // on phones the height does not change when the address bar of the browser hides
+    @supports (height: 100svh) {
+      --intro-photo: calc(100svh - var(--header-height) - var(--intro-top));
+    }
+
     // the scroll during which everything stays still
     &::after {
       flex-shrink: 0;
@@ -51,6 +56,10 @@
     pointer-events: none;
     user-select: none;
 
+    @include media("<tablet-small") {
+      height: 460px;
+    }
+
     .is-pinned & {
       position: sticky;
       top: calc(var(--header-height) + var(--intro-top));
@@ -79,6 +88,10 @@
     pointer-events: none;
     user-select: none;
 
+    @include media("<tablet-small") {
+      height: 460px;
+    }
+
     // stays at the top of the window, above the colour of the rising block
     .is-pinned & {
       position: sticky;
@@ -94,6 +107,10 @@
     top: var(--space-80);
     right: 0;
     left: 0;
+
+    @include media("<tablet-small") {
+      top: var(--space-40);
+    }
 
     .is-pinned & {
       top: var(--intro-slogan-top);
