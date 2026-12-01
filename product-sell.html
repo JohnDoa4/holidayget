@@ -15,8 +15,8 @@
         }, 3000);
       }(document.documentElement));
     </script>
-    <script type="module" crossorigin src="./assets/main-DamSsnVD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-BVBq0WPf.css">
+    <script type="module" crossorigin src="./assets/main-CPS9nZER.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-ev7qQBfG.css">
   </head>
   <body>
     <div class="site">
@@ -25,46 +25,52 @@
     <a class="header__logo" href="#">
       <img class="header__logo-image" src="./images/logo-Byt1XShm.svg" alt="HolidayGet" width="176" height="35" />
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <ul class="site-nav__list">
-        <li class="site-nav__item">
-          <a class="site-nav__link" href="#">
-            Product
-            <svg class="icon icon--stroke site-nav__chevron" aria-hidden="true" focusable="false">
-              <use  href="./sprites/sprite-mono-Bp6zK98o.svg#chevron-down"></use>
-            </svg>
-          </a>
-        </li>
-        <li class="site-nav__item">
-          <a class="site-nav__link" href="#">
-            Solutions
-            <svg class="icon icon--stroke site-nav__chevron" aria-hidden="true" focusable="false">
-              <use  href="./sprites/sprite-mono-Bp6zK98o.svg#chevron-down"></use>
-            </svg>
-          </a>
-        </li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#">Marketplace</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#">Pricing</a></li>
-        <li class="site-nav__item">
-          <a class="site-nav__link" href="#">
-            Resources
-            <svg class="icon icon--stroke site-nav__chevron" aria-hidden="true" focusable="false">
-              <use  href="./sprites/sprite-mono-Bp6zK98o.svg#chevron-down"></use>
-            </svg>
-          </a>
-        </li>
-      </ul>
-    </nav>
+    <!-- on a phone this is the menu opened by the burger button -->
+    <div class="header__menu" id="header-menu" data-burger-menu>
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="#" data-burger-close>
+              Product
+              <svg class="icon icon--stroke site-nav__chevron" aria-hidden="true" focusable="false">
+                <use  href="./sprites/sprite-mono-Bp6zK98o.svg#chevron-down"></use>
+              </svg>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="#" data-burger-close>
+              Solutions
+              <svg class="icon icon--stroke site-nav__chevron" aria-hidden="true" focusable="false">
+                <use  href="./sprites/sprite-mono-Bp6zK98o.svg#chevron-down"></use>
+              </svg>
+            </a>
+          </li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#" data-burger-close>Marketplace</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#" data-burger-close>Pricing</a></li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="#" data-burger-close>
+              Resources
+              <svg class="icon icon--stroke site-nav__chevron" aria-hidden="true" focusable="false">
+                <use  href="./sprites/sprite-mono-Bp6zK98o.svg#chevron-down"></use>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <a class="btn btn--pill header__travelers" href="#" data-burger-close>For travelers</a>
+    </div>
     <div class="header__actions">
-      <a class="btn btn--pill" href="#">For travelers</a>
       <button class="lang-switch" type="button" aria-label="Language: English">
         <svg class="icon icon--stroke lang-switch__globe" aria-hidden="true" focusable="false">
           <use  href="./sprites/sprite-mono-Bp6zK98o.svg#globe"></use>
         </svg>
-        EN
+        <span class="lang-switch__code">EN</span>
         <svg class="icon icon--stroke site-nav__chevron" aria-hidden="true" focusable="false">
           <use  href="./sprites/sprite-mono-Bp6zK98o.svg#chevron-down"></use>
         </svg>
+      </button>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="header-menu" data-burger data-aria-label-close="Close menu">
+        <span class="burger__lines" aria-hidden="true"></span>
       </button>
     </div>
   </div>
@@ -124,7 +130,7 @@
               <h2 class="source-band__title title title--xl" data-intro-title data-reveal>One Experience, every channel</h2>
             </div>
             <div class="diagram" data-diagram data-reveal>
-              <svg class="diagram__wires" viewBox="0 0 1105 302" aria-hidden="true" focusable="false">
+              <svg class="diagram__wires diagram__wires--wide" viewBox="0 0 1105 302" aria-hidden="true" focusable="false">
                 <defs>
                   <path id="wire-1" d="M200 151 C270.75 151 270.75 25 341.5 25 L463.5 25 C534.25 25 534.25 151 605 151 L885 151" />
                   <path id="wire-2" d="M200 151 C276.25 151 276.25 67 352.5 67 L452.5 67 C528.75 67 528.75 151 605 151 L885 151" />
@@ -192,6 +198,75 @@
                   <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="5.2s" begin="-1.4s" repeatCount="indefinite" />
                 </g>
               </svg>
+              <!-- the same drawing from top to bottom, for phones -->
+              <svg class="diagram__wires diagram__wires--tall" viewBox="0 0 343 894" aria-hidden="true" focusable="false">
+                <defs>
+                  <path id="wire-tall-1" d="M71.5 40 C53.5 40 53.5 146 71.5 146 L271.5 146 C355.5 146 355.5 528 271.5 528 L171.5 528 L171.5 616" />
+                  <path id="wire-tall-2" d="M71.5 40 C42.5 40 42.5 192 71.5 192 L271.5 192 C344.5 192 344.5 528 271.5 528 L171.5 528 L171.5 616" />
+                  <path id="wire-tall-3" d="M71.5 40 C31.5 40 31.5 238 71.5 238 L271.5 238 C333.5 238 333.5 528 271.5 528 L171.5 528 L171.5 616" />
+                  <path id="wire-tall-4" d="M71.5 40 C20.5 40 20.5 284 71.5 284 L271.5 284 C322.5 284 322.5 528 271.5 528 L171.5 528 L171.5 616" />
+                  <path id="wire-tall-5" d="M71.5 40 C9.5 40 9.5 330 71.5 330 L271.5 330 C311.5 330 311.5 528 271.5 528 L171.5 528 L171.5 616" />
+                  <path id="wire-tall-6" d="M71.5 40 C-1.5 40 -1.5 376 71.5 376 L271.5 376 C300.5 376 300.5 528 271.5 528 L171.5 528 L171.5 616" />
+                  <path id="wire-tall-7" d="M71.5 40 C-12.5 40 -12.5 422 71.5 422 L271.5 422 C289.5 422 289.5 528 271.5 528 L171.5 528 L171.5 616" />
+                </defs>
+                <path class="diagram__wire" d="M71.5 40 C53.5 40 53.5 146 71.5 146 M271.5 146 C355.5 146 355.5 528 271.5 528 M71.5 40 C42.5 40 42.5 192 71.5 192 M271.5 192 C344.5 192 344.5 528 271.5 528 M71.5 40 C31.5 40 31.5 238 71.5 238 M271.5 238 C333.5 238 333.5 528 271.5 528 M71.5 40 C20.5 40 20.5 284 71.5 284 M271.5 284 C322.5 284 322.5 528 271.5 528 M71.5 40 C9.5 40 9.5 330 71.5 330 M271.5 330 C311.5 330 311.5 528 271.5 528 M71.5 40 C-1.5 40 -1.5 376 71.5 376 M271.5 376 C300.5 376 300.5 528 271.5 528 M71.5 40 C-12.5 40 -12.5 422 71.5 422 M271.5 422 C289.5 422 289.5 528 271.5 528 M171.5 568 V616" />
+                <g class="diagram__dot">
+                  <circle class="diagram__halo" r="8" />
+                  <circle class="diagram__core" r="4" />
+                  <animateMotion dur="5.6s" begin="-0.8s" repeatCount="indefinite">
+                    <mpath href="#wire-tall-1" />
+                  </animateMotion>
+                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="5.6s" begin="-0.8s" repeatCount="indefinite" />
+                </g>
+                <g class="diagram__dot">
+                  <circle class="diagram__halo" r="8" />
+                  <circle class="diagram__core" r="4" />
+                  <animateMotion dur="6.8s" begin="-3.5s" repeatCount="indefinite">
+                    <mpath href="#wire-tall-2" />
+                  </animateMotion>
+                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="6.8s" begin="-3.5s" repeatCount="indefinite" />
+                </g>
+                <g class="diagram__dot">
+                  <circle class="diagram__halo" r="8" />
+                  <circle class="diagram__core" r="4" />
+                  <animateMotion dur="6.4s" begin="-2.3s" repeatCount="indefinite">
+                    <mpath href="#wire-tall-3" />
+                  </animateMotion>
+                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="6.4s" begin="-2.3s" repeatCount="indefinite" />
+                </g>
+                <g class="diagram__dot">
+                  <circle class="diagram__halo" r="8" />
+                  <circle class="diagram__core" r="4" />
+                  <animateMotion dur="4.7s" begin="-2.4s" repeatCount="indefinite">
+                    <mpath href="#wire-tall-4" />
+                  </animateMotion>
+                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="4.7s" begin="-2.4s" repeatCount="indefinite" />
+                </g>
+                <g class="diagram__dot">
+                  <circle class="diagram__halo" r="8" />
+                  <circle class="diagram__core" r="4" />
+                  <animateMotion dur="4.6s" begin="-2.0s" repeatCount="indefinite">
+                    <mpath href="#wire-tall-5" />
+                  </animateMotion>
+                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="4.6s" begin="-2.0s" repeatCount="indefinite" />
+                </g>
+                <g class="diagram__dot">
+                  <circle class="diagram__halo" r="8" />
+                  <circle class="diagram__core" r="4" />
+                  <animateMotion dur="6.0s" begin="-4.9s" repeatCount="indefinite">
+                    <mpath href="#wire-tall-6" />
+                  </animateMotion>
+                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="6.0s" begin="-4.9s" repeatCount="indefinite" />
+                </g>
+                <g class="diagram__dot">
+                  <circle class="diagram__halo" r="8" />
+                  <circle class="diagram__core" r="4" />
+                  <animateMotion dur="5.2s" begin="-1.4s" repeatCount="indefinite">
+                    <mpath href="#wire-tall-7" />
+                  </animateMotion>
+                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="5.2s" begin="-1.4s" repeatCount="indefinite" />
+                </g>
+              </svg>
               <p class="diagram__node diagram__node--tourist">Tourist</p>
               <ul class="diagram__channels" aria-label="Sales channels">
                 <li class="diagram__channel">Storefront</li>
@@ -213,42 +288,42 @@
             <ul class="channels__track">
               <li class="channels__slide channels__slide--storefront" data-carousel-slide style="--offset: -1">
                 <div class="channels__card">
-                  <div class="phone phone--m">
+                  <div class="phone phone--m channels__phone">
                     <img class="phone__screen" src="./images/screens/storefront-snw4bOO3.webp" alt="App screen: an experience page" width="375" height="812" loading="lazy" draggable="false" />
                   </div>
                 </div>
               </li>
               <li class="channels__slide channels__slide--booking-widget is-active" data-carousel-slide style="--offset: 0">
                 <div class="channels__card">
-                  <div class="phone phone--m">
+                  <div class="phone phone--m channels__phone">
                     <img class="phone__screen" src="./images/screens/booking-widget-D465KCgH.webp" alt="App screen: experience preview with price and description" width="375" height="812" loading="lazy" draggable="false" />
                   </div>
                 </div>
               </li>
               <li class="channels__slide channels__slide--links-qr" data-carousel-slide style="--offset: 1">
                 <div class="channels__card">
-                  <div class="phone phone--m">
+                  <div class="phone phone--m channels__phone">
                     <img class="phone__screen" src="./images/screens/links-qr-DEirYpq6.webp" alt="App screen: share options and booking link" width="375" height="812" loading="lazy" draggable="false" />
                   </div>
                 </div>
               </li>
               <li class="channels__slide channels__slide--marketplace" data-carousel-slide style="--offset: 2">
                 <div class="channels__card">
-                  <div class="phone phone--m">
+                  <div class="phone phone--m channels__phone">
                     <img class="phone__screen" src="./images/screens/marketplace-D2cuoNbT.webp" alt="App screen: marketplace home with experiences" width="375" height="812" loading="lazy" draggable="false" />
                   </div>
                 </div>
               </li>
               <li class="channels__slide channels__slide--agents" data-carousel-slide style="--offset: -3">
                 <div class="channels__card">
-                  <div class="phone phone--m">
+                  <div class="phone phone--m channels__phone">
                     <img class="phone__screen" src="./images/screens/agents-DRo4HtnF.webp" alt="App screen: agent profile" width="375" height="812" loading="lazy" draggable="false" />
                   </div>
                 </div>
               </li>
               <li class="channels__slide channels__slide--advertising" data-carousel-slide style="--offset: -2">
                 <div class="channels__card">
-                  <div class="phone phone--m">
+                  <div class="phone phone--m channels__phone">
                     <img class="phone__screen" src="./images/screens/advertising-cc0vmZlZ.webp" alt="App screen: advertising poster builder" width="375" height="812" loading="lazy" draggable="false" />
                   </div>
                 </div>
@@ -287,7 +362,7 @@
                 <use  href="./sprites/sprite-mono-Bp6zK98o.svg#chevron-left"></use>
               </svg>
             </button>
-            <ul class="channels__tabs" data-carousel-hold>
+            <ul class="channels__tabs" data-carousel-tabs data-carousel-hold>
               <li>
                 <button class="channels__tab" type="button" data-carousel-tab data-label="Storefront">Storefront</button>
               </li>
@@ -319,7 +394,7 @@
           <div class="explore__inner container">
             <h2 class="explore__title title title--l" data-reveal>Keep exploring</h2>
             <ul class="explore__list">
-              <li data-reveal>
+              <li class="explore__item" data-reveal>
                 <a class="teaser teaser--sand" href="#">
                   <span class="teaser__head">
                     <span class="teaser__title title title--m title--regular">Manage</span>
@@ -330,7 +405,7 @@
                   </span>
                 </a>
               </li>
-              <li data-reveal>
+              <li class="explore__item" data-reveal>
                 <a class="teaser teaser--butter" href="#">
                   <span class="teaser__head">
                     <span class="teaser__title title title--m title--regular">Insights</span>
@@ -341,7 +416,7 @@
                   </span>
                 </a>
               </li>
-              <li data-reveal>
+              <li class="explore__item" data-reveal>
                 <a class="teaser teaser--sky" href="#">
                   <span class="teaser__head">
                     <span class="teaser__title title title--m title--regular">Marketplace</span>

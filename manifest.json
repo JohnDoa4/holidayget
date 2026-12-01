@@ -1,18 +1,18 @@
 {
-  "_main-BVBq0WPf.css": {
-    "file": "assets/main-BVBq0WPf.css",
-    "src": "_main-BVBq0WPf.css"
-  },
-  "_main-DamSsnVD.js": {
-    "file": "assets/main-DamSsnVD.js",
+  "_main-CPS9nZER.js": {
+    "file": "assets/main-CPS9nZER.js",
     "name": "main",
     "css": [
-      "assets/main-BVBq0WPf.css"
+      "assets/main-ev7qQBfG.css"
     ],
     "assets": [
       "fonts/Outfit-Variable-latin-ext-DdQaqQDo.woff2",
       "fonts/Outfit-Variable-latin-Bc-8i84L.woff2"
     ]
+  },
+  "_main-ev7qQBfG.css": {
+    "file": "assets/main-ev7qQBfG.css",
+    "src": "_main-ev7qQBfG.css"
   },
   "favicon.svg": {
     "file": "images/favicon-BBN5qV7I.svg",
