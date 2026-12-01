@@ -1,0 +1,43 @@
+@use "abstracts" as *;
+
+.hero {
+  // added above and below while the page loads: together about 10% of the height of the block
+  --hero-stretch: 13px;
+
+  // tighter than the usual block spacing, above and below
+  padding-block: var(--space-40);
+
+  @media (prefers-reduced-motion: no-preference) {
+    .has-reveal & {
+      animation: hero-settle 900ms var(--ease-out) backwards;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    gap: var(--space-120);
+    align-items: flex-end;
+  }
+
+  &__main {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  &__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    width: 380px;
+  }
+}
+
+// the block loads taller and settles to its size
+@keyframes hero-settle {
+  from {
+    padding-block: calc(var(--space-40) + var(--hero-stretch));
+  }
+}

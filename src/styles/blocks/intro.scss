@@ -1,0 +1,114 @@
+@use "abstracts" as *;
+
+// top of the page: breadcrumbs and heading, then a photo with a large phrase over it.
+// With the script (.is-pinned) all of it stays still while the next block rises over the photo.
+.intro {
+  // no z-index here: the next block has to pass between the layers of this one.
+  // Layers from below: photo, colour of the next block, phrase, content of that block, top
+  position: relative;
+
+  &.is-pinned {
+    // the rest of the window under the header and the heading
+    --intro-photo: calc(100vh - var(--header-height) - var(--intro-top));
+
+    display: flex;
+    flex-direction: column;
+
+    // the scroll during which everything stays still
+    &::after {
+      flex-shrink: 0;
+      height: var(--intro-travel);
+      content: "";
+    }
+  }
+
+  &__top {
+    .is-pinned & {
+      position: sticky;
+      top: var(--header-height);
+      z-index: 3;
+      flex-shrink: 0;
+      margin-block-end: var(--intro-photo);
+      background-color: var(--base-bg-color);
+
+      // keeps the rising block from showing through the translucent header
+      &::before {
+        position: absolute;
+        right: 0;
+        bottom: 100%;
+        left: 0;
+        height: var(--header-height);
+        content: "";
+        background-color: var(--base-bg-color);
+      }
+    }
+  }
+
+  &__photo {
+    // a background picture: the mouse can neither select nor drag it
+    height: 720px;
+    overflow: clip;
+    pointer-events: none;
+    user-select: none;
+
+    .is-pinned & {
+      position: sticky;
+      top: calc(var(--header-height) + var(--intro-top));
+      flex-shrink: 0;
+      height: var(--intro-photo);
+      margin-block-start: calc(-1 * var(--intro-photo));
+    }
+  }
+
+  &__image {
+    @include size(100%);
+
+    object-fit: cover;
+
+    // the script grows the picture while the next block rises over it
+    transform: scale(var(--zoom-scale, 1));
+  }
+
+  // lies over the photo
+  &__overlay {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 720px;
+    pointer-events: none;
+    user-select: none;
+
+    // stays at the top of the window, above the colour of the rising block
+    .is-pinned & {
+      position: sticky;
+      top: var(--header-height);
+      z-index: 1;
+      order: -1;
+      height: 0;
+    }
+  }
+
+  &__slogan {
+    position: absolute;
+    top: var(--space-80);
+    right: 0;
+    left: 0;
+
+    .is-pinned & {
+      top: var(--intro-slogan-top);
+    }
+  }
+
+  // becomes transparent when the heading of the next block reaches it
+  &__slogan-text {
+    display: block;
+    max-width: 1100px;
+    font-size: var(--font-size-display);
+    font-weight: 600;
+    line-height: .944;
+    color: var(--color-white);
+    letter-spacing: -.042em;
+    opacity: var(--slogan-opacity, 1);
+  }
+}

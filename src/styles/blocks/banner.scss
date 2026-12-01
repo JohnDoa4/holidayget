@@ -1,0 +1,32 @@
+@use "abstracts" as *;
+
+// full width photo that moves slower than the page
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 720px;
+  overflow: clip;
+
+  // taller than the block: the extra height is the room for the movement.
+  // A background picture: the mouse can neither select nor drag it
+  &__media {
+    position: absolute;
+    inset: -180px 0;
+    pointer-events: none;
+    user-select: none;
+    transform: translate3d(0, var(--parallax-shift, 0), 0);
+  }
+
+  // the script grows the picture while the block scrolls by
+  &__image {
+    @include size(100%);
+
+    object-fit: cover;
+    transform: scale(var(--zoom-scale, 1));
+  }
+
+  &__content {
+    position: relative;
+  }
+}

@@ -1,0 +1,54 @@
+@use "sass:math";
+
+@function -strip-unit($value) {
+  @if math.is-unitless($value) {
+    @return $value;
+  }
+
+  @return math.div($value, $value * 0 + 1);
+}
+
+@function -to-px($value, $name) {
+  @if math.is-unitless($value) {
+    @return $value * 1px;
+  }
+
+  @if math.compatible($value, 1px) {
+    @return $value;
+  }
+
+  @error "#{$name} must be a unitless px-like number or a px value. Got: #{$value}.";
+}
+
+@function fluid-calc($min, $max, $min-viewport: 375px, $max-viewport: 1440px) {
+  $min-px: -to-px($min, "min");
+  $max-px: -to-px($max, "max");
+  $min-viewport-px: -to-px($min-viewport, "min viewport");
+  $max-viewport-px: -to-px($max-viewport, "max viewport");
+  $viewport-range: -strip-unit($max-viewport-px) - -strip-unit($min-viewport-px);
+
+  @if $viewport-range == 0 {
+    @error "max viewport must be different from min viewport.";
+  }
+
+  $value-range: -strip-unit($max-px) - -strip-unit($min-px);
+  $slope: math.div($value-range, $viewport-range) * 100;
+  $intercept: -strip-unit($min-px) - math.div($value-range * -strip-unit($min-viewport-px), $viewport-range);
+
+  @return calc(#{$intercept * 1px} + #{$slope}vw);
+}
+
+@function fluid-clamp($min, $max, $min-viewport: 375px, $max-viewport: 1440px) {
+  $min-px: -to-px($min, "min");
+  $max-px: -to-px($max, "max");
+
+  @return clamp(
+    #{$min-px},
+    #{fluid-calc($min, $max, $min-viewport, $max-viewport)},
+    #{$max-px}
+  );
+}
+
+@function color-alpha($color, $alpha) {
+  @return color-mix(in srgb, $color $alpha, transparent);
+}

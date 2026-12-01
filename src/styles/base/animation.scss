@@ -1,0 +1,43 @@
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-out-down {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@keyframes page-loader-progress {
+  to {
+    transform: translate3d(95%, 0, 0);
+  }
+}
+
+@keyframes loader-absolute-top {
+  to {
+    rotate: 360deg;
+    translate: -50%;
+  }
+}
+
+@keyframes loader-absolute {
+  to {
+    rotate: 360deg;
+    translate: -50% -50%;
+  }
+}

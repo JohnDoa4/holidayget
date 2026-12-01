@@ -1,0 +1,45 @@
+@use "sass:math";
+
+// the mockup is 1440 wide; 720 is the height of a screen with the usual 2:1 window
+$design-width: 1440;
+$design-height: 720;
+$design-root: 16;
+
+html {
+  scroll-behavior: smooth;
+
+  // Every size is written in mockup px and built into rem, so the root size scales the whole page:
+  // the same share of the mockup is visible on any screen. Very wide windows are limited by height.
+  font-size: min(calc(100vw / #{math.div($design-width, $design-root)}), calc(100vh / #{math.div($design-height, $design-root)}));
+}
+
+body {
+  min-width: var(--site-min-width);
+  min-height: 100lvh;
+  font-family: var(--base-font-family), sans-serif;
+  font-size: var(--base-font-size);
+  font-weight: var(--base-font-weight);
+  line-height: var(--base-line-height);
+  color: var(--base-text-color);
+  background-color: var(--base-bg-color);
+  text-rendering: optimizespeed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  &.admin-bar {
+    .elementor:has(header#header) {
+      top: var(--wp-admin--admin-bar--height, 0);
+    }
+  }
+
+  &.blocked {
+    overflow-y: clip;
+    overscroll-behavior: none;
+  }
+
+  &.has-header-menu-active .site-main,
+  &.has-header-menu-active .footer#footer {
+    filter: blur(8px);
+    transform: translateY(20vh);
+  }
+}

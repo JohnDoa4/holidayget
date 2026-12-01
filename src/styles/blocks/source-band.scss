@@ -1,0 +1,55 @@
+@use "abstracts" as *;
+
+.source-band {
+  position: relative;
+  padding-block: var(--section-space);
+  background-color: var(--color-sage);
+
+  // rises over the photo of the first screen (blocks/intro.scss, introScroll.js)
+  &.is-pinned {
+    // at least as tall as the scroll over the photo, so it covers the photo completely
+    min-height: var(--intro-travel);
+
+    // free space above the heading: the large phrase of the first screen shows on it
+    padding-block-start: 445px;
+    margin-block-start: calc(-1 * var(--intro-travel));
+    background-color: transparent;
+
+    // no z-index and no clip-path on the block itself: the phrase passes between its colour
+    // and its content. So the colour with the slanted edge is drawn by two layers.
+    // --panel-slope (script) is how much lower the right end of the edge is; it becomes level
+    // as the block rises
+    &::before,
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      clip-path: polygon(0 0, 100% var(--panel-slope, 0%), 100% 100%, 0 100%);
+    }
+
+    &::before {
+      background-color: var(--color-butter);
+    }
+
+    // the second colour appears over the first one while the block rises
+    &::after {
+      background-color: var(--color-sage);
+      opacity: var(--panel-progress, 0);
+    }
+  }
+
+  // above the large phrase of the first screen
+  &__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__heading {
+    position: relative;
+    margin-block-end: var(--space-40);
+  }
+
+  &__title {
+    position: relative;
+  }
+}

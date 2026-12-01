@@ -1,0 +1,87 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+@use "sass:string";
+
+$breakpoints: (
+  "phone-small": 320px,
+  "phone-mid": 375px,
+  "phone-reg": 414px,
+  "phone-big": 480px,
+  "tablet-small": 768px,
+  "tablet-mid": 960px,
+  "tablet-reg": 1024px,
+  "desktop-small": 1280px,
+  "desktop-mid": 1366px,
+  "desktop-reg": 1440px,
+  "desktop-big": 1600px,
+  "desktop-large": 1920px,
+);
+
+@function -expression-operator($expression) {
+  @if meta.type-of($expression) != "string" {
+    @error "Media expression must be a string, for example \">=tablet-small\". Got: #{$expression}.";
+  }
+
+  @each $operator in (">=", "<=", ">", "<", "≥", "≤") {
+    @if string.index($expression, $operator) == 1 {
+      @return $operator;
+    }
+  }
+
+  @error "Invalid media expression: #{$expression}. Expected one of: >=, >, <=, <.";
+}
+
+@function -expression-key($expression, $operator) {
+  $key: string.slice($expression, string.length($operator) + 1);
+
+  @if $key == "" {
+    @error "Missing breakpoint in media expression: #{$expression}. Available breakpoints: #{map.keys($breakpoints)}.";
+  }
+
+  @if not map.has-key($breakpoints, $key) {
+    @error "Unknown breakpoint \"#{$key}\" in media expression \"#{$expression}\". Available breakpoints: #{map.keys($breakpoints)}.";
+  }
+
+  @return $key;
+}
+
+@function -expression-condition($expression) {
+  $operator: -expression-operator($expression);
+  $key: -expression-key($expression, $operator);
+  $value: map.get($breakpoints, $key);
+
+  @if $operator == "≥" {
+    $operator: ">=";
+  } @else if $operator == "≤" {
+    $operator: "<=";
+  }
+
+  @return "(width #{$operator} #{$value})";
+}
+
+@function -media-query($expressions...) {
+  @if list.length($expressions) == 0 {
+    @error "media() requires at least one expression.";
+  }
+
+  $query: "";
+
+  @each $expression in $expressions {
+    $condition: -expression-condition($expression);
+
+    @if $query == "" {
+      $query: $condition;
+    } @else {
+      $query: $query + " and " + $condition;
+    }
+  }
+
+  @return string.unquote($query);
+}
+
+@mixin media($expressions...) {
+  @media #{-media-query($expressions...)} {
+    @content;
+  }
+}

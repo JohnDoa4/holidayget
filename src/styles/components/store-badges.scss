@@ -1,0 +1,22 @@
+@use "abstracts" as *;
+
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+
+  &__link {
+    display: block;
+    border-radius: var(--radius-s);
+    transition: opacity var(--animation);
+
+    @include hover-focus {
+      opacity: .7;
+    }
+  }
+
+  &__image {
+    width: auto;
+    height: 46px;
+  }
+}

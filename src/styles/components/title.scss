@@ -1,0 +1,49 @@
+@use "abstracts" as *;
+
+// one class for every heading on the site; the modifier sets the size
+.title {
+  font-weight: 600;
+  color: var(--color-ink);
+
+  &--xl {
+    font-size: var(--font-size-title-xl);
+    line-height: 1;
+    letter-spacing: -.04em;
+  }
+
+  &--l {
+    font-size: var(--font-size-title-l);
+    line-height: 1.04;
+    letter-spacing: -.02em;
+  }
+
+  &--m {
+    font-size: var(--font-size-title-m);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+  }
+
+  &--follow {
+    font-size: var(--font-size-title-follow);
+    line-height: 1.25;
+    letter-spacing: -.015em;
+  }
+
+  &--s {
+    font-size: var(--font-size-title-s);
+    line-height: 1.25;
+    letter-spacing: -.01em;
+  }
+
+  &--regular {
+    font-weight: 400;
+  }
+
+  &--navy {
+    color: var(--color-navy);
+  }
+
+  &--white {
+    color: var(--color-white);
+  }
+}

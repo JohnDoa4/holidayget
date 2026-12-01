@@ -1,0 +1,39 @@
+@use "abstracts" as *;
+
+.site {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100lvh;
+  overflow: clip;
+  background-color: var(--base-bg-color);
+}
+
+.site-main {
+  flex: 1 0 auto;
+}
+
+.container {
+  @include container-max-width(var(--container-width));
+
+  width: 100%;
+  padding-inline: var(--container-padding-x);
+  margin-inline: auto;
+}
+
+// vertical rhythm of page blocks
+.section {
+  padding-block: var(--section-space);
+
+  &--medium {
+    padding-block: var(--section-space-medium);
+  }
+
+  &--large {
+    padding-block: var(--section-space-large);
+  }
+
+  &--surface {
+    background-color: var(--color-surface-alt);
+  }
+}

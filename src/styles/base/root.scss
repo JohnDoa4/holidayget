@@ -1,0 +1,94 @@
+:root {
+  // palette
+  --color-white: #fff;
+  --color-black: #000;
+  --color-ink: #3b342e;
+  --color-navy: #02183d;
+  --color-muted: #5f6366;
+  --color-muted-warm: #6a6158;
+  --color-coral: #dc5034;
+  --color-orange: #f36434;
+  --color-amber: #f9b953;
+  --color-teal: #1ab5c1;
+  --color-blue: #4595e5;
+  --color-surface: #fff;
+  --color-surface-alt: #f6f6f4;
+  --color-surface-glass: rgb(255 255 255 / 90%);
+  --color-border: #e4e4e0;
+  --color-border-strong: #d4d4cf;
+  --color-control: #efefec;
+  --color-control-icon: #a3a38f;
+
+  // pastels
+  --color-sage: #cae7c6;
+  --color-sand: #ece4d5;
+  --color-butter: #efe6b8;
+  --color-sky: #dbeef0;
+  --color-mist: #e9edeb;
+  --color-leaf: #7fb24d;
+
+  // roles
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-coral);
+  --color-accent-contrast: var(--color-white);
+  --color-danger: #b42318;
+  --base-text-color: var(--color-text);
+  --base-bg-color: var(--color-surface);
+  --focus-color: var(--color-navy);
+
+  // type
+  --base-font-family: "Outfit", sans-serif;
+  --base-font-size: 1rem;
+  --base-font-weight: 400;
+  --base-line-height: 1.5;
+  --font-size-caption: 13px;
+  --font-size-ui: 14px;
+  --font-size-body: 16px;
+  --font-size-intro: 17px;
+  --font-size-lead: 18px;
+  --font-size-title-s: 24px;
+  --font-size-title-follow: 26px;
+  --font-size-title-m: 36px;
+  --font-size-title-l: 50px;
+  --font-size-number: 64px;
+  --font-size-title-xl: 80px;
+  --font-size-display: 144px;
+
+  // layout
+  --site-min-width: 320px;
+  --container-width: 1280px;
+  --header-height: 84px;
+  --gutter: 80px;
+  --container-padding-x: var(--gutter);
+  --section-space: 80px;
+  --section-space-medium: 120px;
+  --section-space-large: 160px;
+
+  // spacing
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-80: 80px;
+  --space-120: 120px;
+
+  // shape
+  --radius-s: 12px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 100px;
+  --shadow-phone: 0 13px 32px rgb(0 0 0 / 16%);
+
+  // motion
+  --transition-duration: 200ms;
+  --duration-reveal: 450ms;
+  --duration-enter: 700ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-power2-in-out: cubic-bezier(.45, 0, .55, 1);
+  --animation: var(--transition-duration) ease;
+}

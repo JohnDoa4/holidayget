@@ -1,0 +1,291 @@
+@use "abstracts" as *;
+
+.wpcf7 {
+  --wpcf7-file-input-height: 80px;
+  --wpcf7-file-helper-display: block;
+
+  width: 100%;
+
+  &-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+
+    &.submitting .wpcf7-spinner {
+      display: inline-block;
+    }
+
+    &.submitting .wpcf7-submit {
+      color: transparent !important;
+      pointer-events: none;
+      -webkit-text-fill-color: transparent;
+    }
+
+    > p {
+      display: flex;
+      flex-grow: 1;
+      flex-direction: column;
+      grid-column: 1/-1;
+      gap: 4px;
+      width: 100%;
+      margin: 0;
+    }
+
+    > p:has(.width-50-desktop) {
+      @include media('>=tablet-reg') {
+        width: calc(50% - 8px);
+      }
+    }
+
+    > p:has(.wpcf7-submit) {
+      position: relative;
+    }
+
+    label {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+      min-width: 0;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--color-text);
+      text-transform: uppercase;
+    }
+
+    label:has(.wpcf7-form-control-wrap.is-file-selected) {
+      .file-helper,
+      .cf7-form__file-helper {
+        --wpcf7-file-helper-display: none;
+      }
+    }
+
+    br {
+      display: none;
+    }
+  }
+
+  &-form.sent .wpcf7-response-output {
+    color: green;
+  }
+
+  &-form-control-wrap {
+    display: block;
+    width: 100%;
+  }
+
+  &-form-control:not(.wpcf7-submit, .wpcf7-hidden) {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--color-text);
+    outline: 0;
+    background-color: var(--color-white);
+    border: 1px solid #ededed;
+    border-radius: 8px;
+    transition-timing-function: var(--ease-power2-in-out);
+    transition-duration: var(--transition-duration);
+    transition-property: border-color;
+
+    @include hover-focus {
+      border-color: var(--color-accent);
+    }
+  }
+
+  &-form-control-wrap:has(.wpcf7-form-control[type="file"]) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--wpcf7-file-input-height);
+    overflow: hidden;
+    color: #555;
+    cursor: pointer;
+    border: 1px dashed var(--color-accent);
+    border-radius: 8px;
+    transition: border-color var(--animation);
+
+    @include hover-focus {
+      border-color: var(--color-accent);
+    }
+
+    &.is-file-selected {
+      justify-content: flex-start;
+      padding: 16px;
+
+      &::before {
+        position: relative;
+        z-index: 2;
+        display: block;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 12px;
+        line-height: 1.4;
+        text-align: center;
+        text-transform: none;
+        white-space: nowrap;
+        pointer-events: none;
+        content: attr(data-file-name);
+      }
+
+      .file-helper {
+        opacity: 0;
+      }
+    }
+  }
+
+  &-file {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    opacity: 0;
+  }
+
+  .wpcf7-file-remove {
+    @include size(24px);
+
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--color-accent);
+    cursor: pointer;
+    background-color: var(--color-white);
+    border: none;
+    border-radius: 50%;
+    transition: color var(--animation), background-color var(--animation);
+
+    &[hidden] {
+      display: none;
+    }
+
+    &::before,
+    &::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 40%;
+      height: 1px;
+      content: "";
+      background-color: currentcolor;
+      border-radius: 999px;
+      transform-origin: center;
+    }
+
+    &::before {
+      rotate: 45deg;
+      translate: -50% -50%;
+    }
+
+    &::after {
+      rotate: -45deg;
+      translate: -50% -50%;
+    }
+
+    @include hover-focus {
+      color: var(--color-white);
+      background-color: var(--color-accent);
+    }
+  }
+
+  &-submit {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 47px;
+    padding: 16px 24px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: normal;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-decoration: none;
+    background-color: var(--color-surface-alt);
+    border: 0;
+    border-radius: 16px;
+    transition-timing-function: var(--ease-power2-in-out);
+    transition-duration: var(--transition-duration);
+    transition-property: background-color, color;
+
+    @include hover-focus {
+      color: var(--color-white);
+      background-color: var(--color-accent);
+    }
+  }
+
+  &-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: none;
+    margin: 0;
+    translate: -50% -50%;
+  }
+
+  &-not-valid-tip {
+    padding-block-start: 3px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--color-danger);
+    text-transform: none;
+  }
+
+  &-response-output {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--color-danger);
+    text-align: center;
+    text-transform: none;
+    text-wrap: balance;
+    border: 0 !important;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .file-helper {
+    position: absolute;
+    bottom: calc(var(--wpcf7-file-input-height) / 2);
+    left: 50%;
+    display: var(--wpcf7-file-helper-display);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #555;
+    text-align: center;
+    text-transform: none;
+    pointer-events: none;
+    translate: -50% 50%;
+
+    br {
+      display: block;
+    }
+  }
+
+  textarea.wpcf7-form-control {
+    height: 80px;
+    resize: none;
+  }
+}

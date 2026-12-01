@@ -1,0 +1,27 @@
+@use "abstracts" as *;
+
+// frame around an application screen; the width is set by the modifier
+.phone {
+  flex-shrink: 0;
+  padding: 10px;
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-phone);
+
+  &--m {
+    width: 244px;
+  }
+
+  &--s {
+    width: 200px;
+    border-radius: var(--radius-l);
+  }
+
+  &__screen {
+    width: 100%;
+    aspect-ratio: 375 / 812;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: var(--radius-l);
+  }
+}
