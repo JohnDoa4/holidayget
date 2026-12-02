@@ -117,14 +117,17 @@ export default (root = document) => {
 
     const photoHeight = photo.offsetHeight;
     const sloganHeight = slogan.offsetHeight;
+    const stickyTop = parseFloat(getComputedStyle(top).top);
+    // the part of the photo that is on the screen at the start; on phones the photo is taller
+    const visibleHeight = Math.min(photoHeight, window.innerHeight - stickyTop - top.offsetHeight);
 
-    if (photoHeight < sloganHeight) {
+    if (visibleHeight < sloganHeight) {
       setPinned(false);
       return;
     }
 
     const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / DESIGN_ROOT;
-    const sloganTop = Math.min(SLOGAN_SPACE * scale, (photoHeight - sloganHeight) / 2);
+    const sloganTop = Math.min(SLOGAN_SPACE * scale, (visibleHeight - sloganHeight) / 2);
     const titleTop = topInside(title, panel);
     // the panel crosses the photo and goes on until its heading takes the place of the phrase
     const travel = Math.max(0, Math.round(photoHeight + titleTop - sloganTop));
@@ -135,7 +138,6 @@ export default (root = document) => {
     panel.style.setProperty('--intro-travel', `${travel}px`);
 
     // the scroll position at which the first screen starts to move
-    const stickyTop = parseFloat(getComputedStyle(top).top);
     const pinnedAt = intro.getBoundingClientRect().top + window.scrollY - stickyTop;
 
     intro.dataset.headerHold = Math.round(pinnedAt + travel);

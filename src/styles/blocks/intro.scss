@@ -19,6 +19,16 @@
       --intro-photo: calc(100svh - var(--header-height) - var(--intro-top));
     }
 
+    // phone: the photo is taller than the rest of the screen, so the next block comes into view
+    // only after some scrolling (the photo grows meanwhile)
+    @include media("<tablet-small") {
+      --intro-photo: max(calc(100vh - var(--header-height) - var(--intro-top)), 62vh);
+
+      @supports (height: 100svh) {
+        --intro-photo: max(calc(100svh - var(--header-height) - var(--intro-top)), 62svh);
+      }
+    }
+
     // the scroll during which everything stays still
     &::after {
       flex-shrink: 0;
