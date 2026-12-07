@@ -42,12 +42,14 @@
 }
 
 // card that leads to another page; the whole card is the link.
-// On hover it takes its colour, the screen moves down and makes room for "Learn more".
+// On hover it takes its colour, the screen moves down, gets a little smaller and makes room
+// for "Learn more".
 .teaser {
   // colour on hover, set by the modifier
   --teaser-color: var(--color-surface-alt);
   --teaser-screen-top: 97px;
   --teaser-screen-shift: 24px;
+  --teaser-screen-scale: 0.9;
 
   position: relative;
   display: block;
@@ -103,6 +105,7 @@
     top: var(--teaser-screen-top);
     left: 50%;
     transform: translate(-50%, 0);
+    transform-origin: top center;
     transition: transform var(--duration-reveal) var(--ease-out);
 
     @media (any-hover: none) {
@@ -119,7 +122,7 @@
     }
 
     .teaser__media {
-      transform: translate(-50%, var(--teaser-screen-shift));
+      transform: translate(-50%, var(--teaser-screen-shift)) scale(var(--teaser-screen-scale));
     }
   }
 }

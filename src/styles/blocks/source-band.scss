@@ -31,14 +31,16 @@
       clip-path: polygon(0 0, 100% var(--panel-slope, 0%), 100% 100%, 0 100%);
     }
 
+    // --panel-fill (script): the colour appears from transparent as the block comes in
     &::before {
       background-color: var(--color-butter);
+      opacity: var(--panel-fill, 1);
     }
 
     // the second colour appears over the first one while the block rises
     &::after {
       background-color: var(--color-sage);
-      opacity: var(--panel-progress, 0);
+      opacity: calc(var(--panel-progress, 0) * var(--panel-fill, 1));
     }
   }
 

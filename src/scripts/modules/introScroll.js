@@ -11,6 +11,8 @@ const FADE_GAP = 24;
 const FADE_END = 0.25;
 // tilt of the top edge of the panel when it appears, deg, if data-intro-angle is not given
 const DEFAULT_ANGLE = 5;
+// the colour of the panel is solid when its edge has passed this share of its way up the photo
+const FILL_END = 0.5;
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
@@ -34,7 +36,8 @@ const topInside = (element, container) => {
   photo (0.2 by default) and the top edge of the panel turns from data-intro-angle degrees
   (5 by default, 0 keeps it level; the left end is the higher one) to level, which it reaches
   at the top of the photo. --panel-progress goes from 0 to 1 over the whole way of the panel:
-  its colour changes with it.
+  its colour changes with it. --panel-fill goes from 0 to 1 while the edge covers the lower
+  half of the part of the photo that is on the screen: the colour appears from transparent.
   Without this (no script, "reduce motion", a window too low for the phrase) the blocks
   simply follow one another.
 */
@@ -67,7 +70,7 @@ export default (root = document) => {
     delete intro.dataset.headerHold;
     slogan.style.removeProperty('--slogan-opacity');
     picture?.style.removeProperty('--zoom-scale');
-    ['--intro-travel', '--panel-progress', '--panel-slope']
+    ['--intro-travel', '--panel-progress', '--panel-slope', '--panel-fill']
       .forEach((name) => panel.style.removeProperty(name));
     ['--intro-top', '--intro-slogan-top', '--intro-travel']
       .forEach((name) => intro.style.removeProperty(name));
@@ -78,13 +81,17 @@ export default (root = document) => {
 
     if (!layout) return;
 
-    const { titleTop, sloganTop, sloganHeight, gap, travel, width } = layout;
+    const { titleTop, sloganTop, sloganHeight, gap, travel, width, hidden, visible } = layout;
     const photoRect = photo.getBoundingClientRect();
     const panelTop = panel.getBoundingClientRect().top;
     // how far the panel has risen from the bottom of the photo
     const risen = photoRect.bottom - panelTop;
     const covered = clamp(risen / photoRect.height, 0, 1);
 
+    // counted from the moment the edge comes onto the screen
+    const fill = clamp((risen - hidden) / (visible * FILL_END), 0, 1);
+
+    panel.style.setProperty('--panel-fill', fill.toFixed(3));
     picture?.style.setProperty('--zoom-scale', (1 + zoom * covered).toFixed(4));
     panel.style.setProperty('--panel-progress', clamp(risen / travel, 0, 1).toFixed(3));
 
@@ -148,6 +155,9 @@ export default (root = document) => {
       travel,
       gap: FADE_GAP * scale,
       width: panel.offsetWidth,
+      visible: visibleHeight,
+      // the part of the photo below the screen at the start
+      hidden: photoHeight - visibleHeight,
     };
     render();
   };
