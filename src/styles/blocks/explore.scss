@@ -1,0 +1,128 @@
+@use "abstracts" as *;
+
+.explore {
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  &__title {
+    text-align: center;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-20);
+    padding: 0;
+    list-style: none;
+
+    // phone: a row that is swiped, up to the edges of the screen
+    @include media("<tablet-small") {
+      @include hide-scrollbar;
+
+      grid-template-columns: none;
+      grid-auto-columns: 78%;
+      grid-auto-flow: column;
+      gap: var(--space-12);
+      padding-inline: var(--container-padding-x);
+      margin-inline: calc(-1 * var(--container-padding-x));
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+    }
+  }
+
+  &__item {
+    @include media("<tablet-small") {
+      scroll-snap-align: center;
+    }
+  }
+}
+
+// card that leads to another page; the whole card is the link.
+// On hover it takes its colour, the screen moves down, gets a little smaller and makes room
+// for "Learn more".
+.teaser {
+  // colour on hover, set by the modifier
+  --teaser-color: var(--color-surface-alt);
+  --teaser-screen-top: 97px;
+  --teaser-screen-shift: 24px;
+  --teaser-screen-scale: 0.9;
+
+  position: relative;
+  display: block;
+  height: 326px;
+  padding-block-start: var(--space-24);
+  overflow: hidden;
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius-l);
+  transition: background-color var(--duration-reveal) var(--ease-out);
+
+  &--sand {
+    --teaser-color: var(--color-sand);
+  }
+
+  &--butter {
+    --teaser-color: var(--color-butter);
+  }
+
+  &--sky {
+    --teaser-color: var(--color-sky);
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-inline: var(--space-32);
+  }
+
+  &__title {
+    line-height: 52px;
+  }
+
+  &__more {
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-accent);
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
+
+    // without a pointer there is no hover: the link text stays visible
+    @media (any-hover: none) {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  &__media {
+    position: absolute;
+    top: var(--teaser-screen-top);
+    left: 50%;
+    transform: translate(-50%, 0);
+    transform-origin: top center;
+    transition: transform var(--duration-reveal) var(--ease-out);
+
+    @media (any-hover: none) {
+      transform: translate(-50%, var(--teaser-screen-shift));
+    }
+  }
+
+  @include hover-focus {
+    background-color: var(--teaser-color);
+
+    .teaser__more {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .teaser__media {
+      transform: translate(-50%, var(--teaser-screen-shift)) scale(var(--teaser-screen-scale));
+    }
+  }
+}

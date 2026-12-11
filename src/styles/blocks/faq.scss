@@ -1,0 +1,108 @@
+@use "abstracts" as *;
+
+.faq {
+  &__inner {
+    display: flex;
+    gap: var(--space-80);
+    align-items: flex-start;
+
+    @include media("<tablet-reg") {
+      flex-direction: column;
+      gap: var(--space-24);
+      align-items: stretch;
+    }
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+    width: 420px;
+
+    @include media("<tablet-reg") {
+      gap: var(--space-12);
+      width: auto;
+    }
+  }
+
+  &__list {
+    flex: 1 1 0;
+    min-width: 0;
+
+    @include media("<tablet-reg") {
+      flex: none;
+    }
+  }
+
+  &__item {
+    padding-block: var(--space-16);
+
+    & + & {
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
+  &__question {
+    display: flex;
+    gap: var(--space-16);
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    @include hover-focus {
+      color: var(--color-accent);
+    }
+  }
+
+  &__toggle {
+    @include size(34px);
+
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    color: var(--color-ink);
+    background-color: var(--color-control);
+    border-radius: var(--radius-pill);
+    transition: background-color var(--animation), color var(--animation);
+  }
+
+  &__icon {
+    &--plus {
+      @include size(8px);
+    }
+
+    &--minus {
+      display: none;
+      width: 8px;
+      height: 2px;
+    }
+  }
+
+  // while the answer is closing the item is still [open], but already looks closed
+  &__item[open]:not(.is-closing) &__toggle {
+    color: var(--color-white);
+    background-color: var(--color-ink);
+  }
+
+  &__item[open]:not(.is-closing) &__icon--plus {
+    display: none;
+  }
+
+  &__item[open]:not(.is-closing) &__icon--minus {
+    display: block;
+  }
+
+  // the script animates the height of the panel
+  &__panel {
+    overflow: hidden;
+  }
+
+  &__answer {
+    margin-block-start: var(--space-12);
+  }
+}

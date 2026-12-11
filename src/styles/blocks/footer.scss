@@ -1,0 +1,105 @@
+@use "abstracts" as *;
+
+.footer {
+  font-size: var(--font-size-ui);
+  line-height: 1.25;
+  color: var(--color-muted);
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: 300px repeat(4, minmax(0, 1fr));
+    gap: var(--space-40);
+    align-items: start;
+
+    // tablet: four link columns, the brand above them
+    @include media("<tablet-reg") {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @include media("<tablet-small") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-32) var(--space-16);
+    }
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    align-items: flex-start;
+
+    @include media("<tablet-reg") {
+      grid-column: 1 / -1;
+    }
+
+    // phone: the logo and the text stand in the middle
+    @include media("<tablet-small") {
+      grid-column: 1 / -1;
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  &__logo-image {
+    width: 122px;
+    height: auto;
+  }
+
+  &__heading {
+    margin-block-end: 10px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__bottom {
+    display: flex;
+    gap: var(--space-24);
+    justify-content: space-between;
+    padding-block: var(--space-16);
+    font-size: var(--font-size-caption);
+
+    @include media("<tablet-small") {
+      flex-direction: column;
+      gap: var(--space-12);
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  &__settings {
+    display: flex;
+    gap: var(--space-8);
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    transition: color var(--animation);
+
+    @include hover-focus {
+      color: var(--color-accent);
+    }
+  }
+
+  // a button that looks like the links next to it
+  &__button {
+    padding: 0;
+    color: inherit;
+    background-color: transparent;
+    border: 0;
+  }
+}

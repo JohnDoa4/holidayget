@@ -1,0 +1,44 @@
+// content that appears: [data-reveal] waits until the script adds .is-revealed.
+// .has-reveal is set in the page head, so without scripts everything stays visible.
+// `translate` is used, not `transform`, so it does not fight with parallax or the hiding header.
+@media (prefers-reduced-motion: no-preference) {
+  .has-reveal {
+    [data-reveal]:not(.is-revealed) {
+      opacity: 0;
+    }
+
+    [data-reveal].is-revealed {
+      animation: reveal-up var(--duration-enter) var(--ease-out) var(--reveal-delay, 0s) backwards;
+    }
+
+    // the header comes from above
+    [data-reveal="down"].is-revealed {
+      animation-name: reveal-down;
+    }
+
+    // large pictures only fade in
+    [data-reveal="fade"].is-revealed {
+      animation-name: reveal-fade;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+@keyframes reveal-down {
+  from {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}

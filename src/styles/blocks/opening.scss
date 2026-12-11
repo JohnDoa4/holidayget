@@ -1,0 +1,19 @@
+@use "abstracts" as *;
+
+// The top of the page: breadcrumbs, hero and the photo (.stage). With the script (.is-staged) it
+// stays still for --stage-hold of scroll while the next block (.source-band) covers the photo
+// (stageScroll.js). --stage-stick: where it stops on the screen, the place it has at the top of the
+// page, under the header.
+.opening {
+  // room for the stop (a sticky block does not use the padding of its parent)
+  &.is-staged::after {
+    display: block;
+    height: var(--stage-hold, 0);
+    content: "";
+  }
+
+  &.is-staged &__pin {
+    position: sticky;
+    top: var(--stage-stick, 0);
+  }
+}

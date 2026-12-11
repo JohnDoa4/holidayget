@@ -1,0 +1,245 @@
+@use "abstracts" as *;
+
+// carousel: the cards stand on a large circle below the block
+.channels {
+  --card-width: 400px;
+
+  // 24 above the phone + phone 505 (screen 224 × 485 with 10 around it) + 24 below
+  --card-height: 553px;
+
+  // 5deg between neighbours; the radius gives the distance between them
+  --card-angle: 5deg;
+  --wheel-radius: 5230px;
+
+  padding-block-start: var(--section-space);
+  overflow: clip;
+
+  // phone: the card in focus takes two thirds of the screen, the neighbours peek from the sides
+  @include media("<tablet-small") {
+    // 20 above the phone + phone 410 (screen 180 × 390 with 10 around it) + 20 below
+    --card-height: 450px;
+    --card-width: 248px;
+    --wheel-radius: 3030px;
+  }
+
+  &__stage {
+    height: var(--card-height);
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+
+    &.is-dragging {
+      cursor: grabbing;
+    }
+  }
+
+  &__track {
+    position: relative;
+    height: 100%;
+    padding: 0;
+    list-style: none;
+  }
+
+  // --offset is the distance from the card in focus, set by the script
+  &__slide {
+    --slide-color: var(--color-sand);
+
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--card-width) / 2);
+    width: var(--card-width);
+    height: var(--card-height);
+    transform: rotate(calc(var(--offset) * var(--card-angle)));
+    transform-origin: 50% calc(var(--card-height) / 2 + var(--wheel-radius));
+
+    // every channel gets its own colour for the card in focus; neighbours (the list goes round)
+    // never share a colour
+    &--storefront {
+      --slide-color: var(--color-sage);
+    }
+
+    &--booking-widget {
+      --slide-color: var(--color-lavender);
+    }
+
+    &--links-qr {
+      --slide-color: var(--color-straw);
+    }
+
+    &--marketplace {
+      --slide-color: var(--color-rose);
+    }
+
+    &--agents {
+      --slide-color: var(--color-aqua);
+    }
+
+    &--advertising {
+      --slide-color: var(--color-peach);
+    }
+  }
+
+  // the phone keeps its own height and is not stretched to the card
+  &__card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    height: 100%;
+    padding-block-start: var(--space-24);
+    overflow: hidden;
+    background-color: var(--color-surface-alt);
+    border-radius: var(--radius-l);
+    transition: background-color 400ms ease;
+
+    @include media("<tablet-small") {
+      padding-block-start: var(--space-20);
+    }
+  }
+
+  &__card &__phone {
+    @include media("<tablet-small") {
+      width: 200px;
+    }
+  }
+
+  &__slide.is-active &__card {
+    background-color: var(--slide-color);
+  }
+
+  &__slide:not(.is-active) {
+    cursor: pointer;
+  }
+
+  &__captions {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    margin-block-start: var(--space-24);
+    text-align: center;
+  }
+
+  // all captions share one cell, so the block keeps the height of the longest
+  &__caption {
+    display: flex;
+    visibility: hidden;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    gap: var(--space-8);
+    max-width: 640px;
+    opacity: 0;
+    transform: translateY(24px);
+
+    // leaving text only fades; it goes back down once it is invisible
+    transition:
+      opacity var(--animation),
+      visibility 0s linear var(--transition-duration),
+      transform 0s linear var(--transition-duration);
+
+    // new text comes up from below after the old one has gone
+    &.is-active {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity var(--duration-reveal) var(--ease-out) var(--transition-duration),
+        visibility 0s linear var(--transition-duration),
+        transform var(--duration-reveal) var(--ease-out) var(--transition-duration);
+    }
+  }
+
+  &__controls {
+    display: flex;
+    gap: var(--space-24);
+    align-items: center;
+    justify-content: center;
+    margin-block-start: var(--space-40);
+
+    // the arrows stay at the sides, the tabs scroll between them
+    @include media("<tablet-small") {
+      gap: var(--space-8);
+      margin-block-start: var(--space-24);
+    }
+  }
+
+  &__arrow {
+    @include size(52px);
+
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    color: var(--color-control-icon);
+    background-color: var(--color-control);
+    border: 0;
+    border-radius: var(--radius-pill);
+    transition: color var(--animation);
+
+    @include media("<tablet-small") {
+      @include size(40px);
+    }
+
+    @include hover-focus {
+      color: var(--color-ink);
+    }
+  }
+
+  &__arrow-icon {
+    width: 11px;
+    height: 15px;
+  }
+
+  &__tabs {
+    position: relative;
+    display: flex;
+    gap: var(--space-8);
+    padding: 0;
+    list-style: none;
+
+    @include media("<tablet-reg") {
+      @include hide-scrollbar;
+
+      flex: 1 1 0;
+      min-width: 0;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+    }
+  }
+
+  &__tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding-inline: var(--space-24);
+    font-size: var(--font-size-ui);
+    line-height: 1.25;
+    color: var(--color-muted);
+    white-space: nowrap;
+    background-color: transparent;
+    border: 2px solid var(--color-surface-alt);
+    border-radius: var(--radius-l);
+    transition: border-color var(--animation), color var(--animation);
+
+    // keeps the width of the bold label, so the row does not move when another tab is chosen
+    &::after {
+      visibility: hidden;
+      height: 0;
+      overflow: hidden;
+      font-weight: 600;
+      content: attr(data-label);
+    }
+
+    @include hover-focus {
+      color: var(--color-ink);
+    }
+
+    // thinner line: the padding makes up the difference, so the size stays the same
+    &.is-active {
+      padding-inline: calc(var(--space-24) + 2px - 1px);
+      font-weight: 600;
+      color: var(--color-ink);
+      border-color: var(--color-orange);
+      border-width: 1px;
+    }
+  }
+}

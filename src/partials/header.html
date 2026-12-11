@@ -1,0 +1,55 @@
+<header class="header" id="header" data-header-autohide data-reveal="down">
+  <div class="header__inner container">
+    <a class="header__logo" href="#">
+      <img class="header__logo-image" src="./src/images/logo.svg" alt="HolidayGet" width="176" height="35" />
+    </a>
+    <!-- on a phone this is the menu opened by the burger button -->
+    <div class="header__menu" id="header-menu" data-burger-menu>
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="#" data-burger-close>
+              Product
+              <svg class="icon icon--stroke site-nav__chevron" aria-hidden="true" focusable="false">
+                <use vite-ignore href="__sprite-mono__#chevron-down"></use>
+              </svg>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="#" data-burger-close>
+              Solutions
+              <svg class="icon icon--stroke site-nav__chevron" aria-hidden="true" focusable="false">
+                <use vite-ignore href="__sprite-mono__#chevron-down"></use>
+              </svg>
+            </a>
+          </li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#" data-burger-close>Marketplace</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#" data-burger-close>Pricing</a></li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="#" data-burger-close>
+              Resources
+              <svg class="icon icon--stroke site-nav__chevron" aria-hidden="true" focusable="false">
+                <use vite-ignore href="__sprite-mono__#chevron-down"></use>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <a class="btn btn--pill header__travelers" href="#" data-burger-close>For travelers</a>
+    </div>
+    <div class="header__actions">
+      <button class="lang-switch" type="button" aria-label="Language: English">
+        <svg class="icon icon--stroke lang-switch__globe" aria-hidden="true" focusable="false">
+          <use vite-ignore href="__sprite-mono__#globe"></use>
+        </svg>
+        <span class="lang-switch__code">EN</span>
+        <svg class="icon icon--stroke site-nav__chevron" aria-hidden="true" focusable="false">
+          <use vite-ignore href="__sprite-mono__#chevron-down"></use>
+        </svg>
+      </button>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="header-menu" data-burger data-aria-label-close="Close menu">
+        <span class="burger__lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>

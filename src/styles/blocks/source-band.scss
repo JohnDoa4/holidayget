@@ -1,0 +1,69 @@
+@use "abstracts" as *;
+
+// Heading, text and the channel diagram on a coloured field, right after the top of the page
+// (.opening). With the script (.is-staged) the block starts at the bottom of the photo and scrolls
+// up over it while the top of the page stays still (stageScroll.js). The photo is covered with the
+// same colour from below, under its phrase, faster than the block rises (.stage__cover). Until the
+// photo is covered the block is solid: the script draws the cover a frame later than the browser
+// scrolls, and a solid block hides that delay. Then (.is-covered) its colour moves --stage-overlap
+// down, so over the photo the block is transparent and the phrase shows under the heading.
+// --stage-tint 1..0: the butter colour over the sage one fades out. Colours are moved and faded, not
+// redrawn. Without the script the block is sage.
+.source-band {
+  position: relative;
+  background-color: var(--color-sage);
+
+  // it starts where the top of the page ends, without the room kept for the stop; its own layer
+  // keeps the heading over the phrase on the photo; the moved colour does not go out of it
+  &.is-staged {
+    z-index: 0;
+    margin-block-start: calc(-1 * var(--stage-hold, 0px));
+    overflow: clip;
+    background-color: transparent;
+  }
+
+  // the colour of the block, under its content: sage, and butter over it
+  &.is-staged::before,
+  &.is-staged::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    will-change: transform;
+  }
+
+  &.is-staged::before {
+    background-color: var(--color-sage);
+  }
+
+  &.is-staged::after {
+    background-color: var(--color-butter);
+    opacity: var(--stage-tint, 0);
+    will-change: transform, opacity;
+  }
+
+  // over the covered photo it is transparent
+  &.is-covered::before,
+  &.is-covered::after {
+    transform: translateY(var(--stage-overlap, 0));
+  }
+
+  &__body {
+    padding-block: var(--stage-offset) var(--section-space);
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    margin-block-end: var(--space-40);
+
+    @include media("<tablet-small") {
+      gap: var(--space-24);
+    }
+  }
+
+  &__text {
+    max-width: 960px;
+  }
+}

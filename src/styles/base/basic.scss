@@ -1,0 +1,40 @@
+@use "abstracts" as *;
+
+html {
+  // v2: the page is not zoomed to the window. The root keeps the size of the browser (16px by
+  // default, so 1rem = 1px of the mockup), wider windows get wider side fields, narrower ones a
+  // fluid layout (tokens in base/root.scss, media queries in the blocks).
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: var(--site-min-width);
+  min-height: 100lvh;
+  font-family: var(--base-font-family), sans-serif;
+  font-size: var(--base-font-size);
+  font-weight: var(--base-font-weight);
+  line-height: var(--base-line-height);
+  color: var(--base-text-color);
+  background-color: var(--base-bg-color);
+  text-rendering: optimizespeed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  &.admin-bar {
+    .elementor:has(header#header) {
+      top: var(--wp-admin--admin-bar--height, 0);
+    }
+  }
+
+  &.blocked {
+    overflow-y: clip;
+    overscroll-behavior: none;
+  }
+
+  // the page does not scroll behind the open phone menu
+  &.has-header-menu-active {
+    @include media("<tablet-reg") {
+      overflow: hidden;
+    }
+  }
+}

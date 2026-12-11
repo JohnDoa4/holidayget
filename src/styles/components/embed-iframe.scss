@@ -1,0 +1,27 @@
+@use "abstracts" as *;
+
+.embed-iframe {
+	position: relative;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+
+	&[href] {
+		&::before {
+			position: absolute;
+			inset: 0;
+			display: block;
+			content: '';
+			background-color: color-alpha(var(--color-black), 25%);
+		}
+	}
+
+	&__icon {
+		@include size(fluid-calc(40, 51));
+		@include abs-center;
+
+		z-index: 2;
+		display: block;
+		fill: var(--color-white);
+	}
+}

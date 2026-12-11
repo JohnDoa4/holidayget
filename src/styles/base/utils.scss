@@ -1,0 +1,22 @@
+@use "abstracts" as *;
+
+.icon {
+  @include size(24px);
+
+  display: inline-block;
+  flex-shrink: 0;
+
+  &--fill {
+    fill: currentcolor;
+    stroke: none;
+  }
+
+  &--stroke {
+    fill: none;
+    stroke: currentcolor;
+  }
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}

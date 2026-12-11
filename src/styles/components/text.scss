@@ -1,0 +1,38 @@
+@use "abstracts" as *;
+
+.eyebrow {
+  font-size: var(--font-size-ui);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-muted);
+  text-transform: uppercase;
+
+  &--ink {
+    color: var(--color-ink);
+  }
+
+  &--large {
+    font-size: var(--font-size-lead);
+    font-weight: 600;
+  }
+}
+
+.text {
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+  color: var(--color-muted);
+
+  &--intro {
+    font-size: var(--font-size-intro);
+  }
+
+  &--lead {
+    font-size: var(--font-size-lead);
+    line-height: 1.55;
+  }
+
+  &__strong {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+}

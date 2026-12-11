@@ -1,0 +1,56 @@
+@use "abstracts" as *;
+
+.steps {
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  // tighter than the usual large title
+  &__heading {
+    line-height: .9;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-20);
+    padding: 0;
+    list-style: none;
+
+    @include media("<tablet-small") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-32) var(--space-16);
+    }
+  }
+
+  // every step has its own colour; with more than four steps the colours repeat
+  &__item {
+    --step-color: var(--color-orange);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+
+    &:nth-child(4n + 2) {
+      --step-color: var(--color-amber);
+    }
+
+    &:nth-child(4n + 3) {
+      --step-color: var(--color-teal);
+    }
+
+    &:nth-child(4n + 4) {
+      --step-color: var(--color-blue);
+    }
+  }
+
+  &__number {
+    font-size: var(--font-size-number);
+    font-weight: 400;
+    line-height: .72;
+    color: var(--step-color);
+    letter-spacing: -.06em;
+  }
+}
