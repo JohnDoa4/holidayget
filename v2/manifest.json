@@ -1,0 +1,85 @@
+{
+  "_main-Csbp8aTN.css": {
+    "file": "assets/main-Csbp8aTN.css",
+    "src": "_main-Csbp8aTN.css"
+  },
+  "_main-D92bhUR9.js": {
+    "file": "assets/main-D92bhUR9.js",
+    "name": "main",
+    "css": [
+      "assets/main-Csbp8aTN.css"
+    ],
+    "assets": [
+      "fonts/Outfit-Variable-latin-ext-DdQaqQDo.woff2",
+      "fonts/Outfit-Variable-latin-Bc-8i84L.woff2"
+    ]
+  },
+  "favicon.svg": {
+    "file": "images/favicon-BBN5qV7I.svg",
+    "src": "favicon.svg"
+  },
+  "src/fonts/Outfit-Variable-latin-ext.woff2": {
+    "file": "fonts/Outfit-Variable-latin-ext-DdQaqQDo.woff2",
+    "src": "src/fonts/Outfit-Variable-latin-ext.woff2"
+  },
+  "src/fonts/Outfit-Variable-latin.woff2": {
+    "file": "fonts/Outfit-Variable-latin-Bc-8i84L.woff2",
+    "src": "src/fonts/Outfit-Variable-latin.woff2"
+  },
+  "src/images/badges/app-store.webp": {
+    "file": "images/badges/app-store-CM4nORwL.webp",
+    "src": "src/images/badges/app-store.webp"
+  },
+  "src/images/badges/google-play.webp": {
+    "file": "images/badges/google-play-Utu1x8eV.webp",
+    "src": "src/images/badges/google-play.webp"
+  },
+  "src/images/banner-kayak.webp": {
+    "file": "images/banner-kayak-PRNhxLZs.webp",
+    "src": "src/images/banner-kayak.webp"
+  },
+  "src/images/booking-list.webp": {
+    "file": "images/booking-list-B1Sz2Sqj.webp",
+    "src": "src/images/booking-list.webp"
+  },
+  "src/images/logo.svg": {
+    "file": "images/logo-Byt1XShm.svg",
+    "src": "src/images/logo.svg"
+  },
+  "src/images/screens/advertising.webp": {
+    "file": "images/screens/advertising-cc0vmZlZ.webp",
+    "src": "src/images/screens/advertising.webp"
+  },
+  "src/images/screens/agents.webp": {
+    "file": "images/screens/agents-DRo4HtnF.webp",
+    "src": "src/images/screens/agents.webp"
+  },
+  "src/images/screens/analytics.webp": {
+    "file": "images/screens/analytics-9byQWqCi.webp",
+    "src": "src/images/screens/analytics.webp"
+  },
+  "src/images/screens/booking-widget.webp": {
+    "file": "images/screens/booking-widget-D465KCgH.webp",
+    "src": "src/images/screens/booking-widget.webp"
+  },
+  "src/images/screens/daily-plan.webp": {
+    "file": "images/screens/daily-plan-8ljnzEGp.webp",
+    "src": "src/images/screens/daily-plan.webp"
+  },
+  "src/images/screens/links-qr.webp": {
+    "file": "images/screens/links-qr-DEirYpq6.webp",
+    "src": "src/images/screens/links-qr.webp"
+  },
+  "src/images/screens/marketplace.webp": {
+    "file": "images/screens/marketplace-D2cuoNbT.webp",
+    "src": "src/images/screens/marketplace.webp"
+  },
+  "src/images/screens/storefront.webp": {
+    "file": "images/screens/storefront-snw4bOO3.webp",
+    "src": "src/images/screens/storefront.webp"
+  },
+  "src/svg-sprites/mono.svg": {
+    "file": "sprites/sprite-mono-Bp6zK98o.svg",
+    "src": "src/svg-sprites/mono.svg"
+  }
+}
