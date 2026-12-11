@@ -154,6 +154,15 @@ export default defineConfig(({ command, mode }) => {
       https: httpsOptions,
       open: `${protocol}://${publicHost}:5173/index.html`,
       allowedHosts: [publicHost],
+      // the second version of the layout (../v2, its own dev server on 5174) opens at /v2/ here too
+      proxy: {
+        '/v2': {
+          target: `${protocol}://localhost:5174`,
+          changeOrigin: true,
+          secure: false,
+          ws: true,
+        },
+      },
       cors: {
         origin: new RegExp(`^https?:\\/\\/${escapeRegExp(publicHost)}(?::\\d+)?$`),
       },

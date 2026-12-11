@@ -52,14 +52,30 @@
     transform: rotate(calc(var(--offset) * var(--card-angle)));
     transform-origin: 50% calc(var(--card-height) / 2 + var(--wheel-radius));
 
-    // every channel gets its own colour for the card in focus
-    &--storefront,
-    &--booking-widget,
-    &--links-qr,
-    &--marketplace,
-    &--agents,
+    // every channel gets its own colour for the card in focus; neighbours (the list goes round)
+    // never share a colour
+    &--storefront {
+      --slide-color: var(--color-sage);
+    }
+
+    &--booking-widget {
+      --slide-color: var(--color-lavender);
+    }
+
+    &--links-qr {
+      --slide-color: var(--color-straw);
+    }
+
+    &--marketplace {
+      --slide-color: var(--color-rose);
+    }
+
+    &--agents {
+      --slide-color: var(--color-aqua);
+    }
+
     &--advertising {
-      --slide-color: var(--color-sand);
+      --slide-color: var(--color-peach);
     }
   }
 
@@ -71,7 +87,7 @@
     height: 100%;
     padding-block-start: var(--space-24);
     overflow: hidden;
-    background-color: var(--color-mist);
+    background-color: var(--color-surface-alt);
     border-radius: var(--radius-l);
     transition: background-color 400ms ease;
 
